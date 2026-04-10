@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #FFF8F5;
+  color: #3D2B3D;
+  min-height: 100dvh;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background: #FFF8F5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-lavenderDeep text-white font-medium px-6 py-3 rounded-2xl active:scale-95 transition-transform shadow-soft;
+  }
+  .btn-outline {
+    @apply border border-kborder text-ktextMid text-sm px-4 py-2 rounded-xl active:scale-95 transition-transform;
+  }
+  .section-title {
+    @apply font-gaegu text-xl text-ktext font-bold border-b-2 border-lavender pb-1 mb-3;
+  }
+}
+
+.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.wiki-table td {
+  border: 1px solid #E8D5E8;
+  padding: 6px 8px;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.wiki-table .label {
+  background: #F5EEFF;
+  color: #7A5A7A;
+  font-weight: 500;
+  width: 35%;
+  white-space: nowrap;
+}
+.wiki-table .value {
+  background: white;
+  color: #3D2B3D;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+.heart-pop {
+  animation: heartPop 0.35s ease;
+}
